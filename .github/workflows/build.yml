@@ -15,7 +15,10 @@ jobs:
             8
             17
       - name: Extrair projeto
-        run: unzip -q *.zip -d projeto
+        run: |
+          ZIP=$(ls *.zip | sort -V | tail -n 1)
+          echo "Usando $ZIP"
+          unzip -q "$ZIP" -d projeto
       - name: Build
         working-directory: projeto/ajaz-client
         run: |
